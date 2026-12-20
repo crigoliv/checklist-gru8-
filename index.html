@@ -557,6 +557,7 @@ input[type=text],input[type=date],select,textarea{font:inherit;border:1px solid 
       <div class="progressrow"><span>Progresso da rotina</span><strong id="normalCount">0 de 9 concluídas</strong></div><div class="bar"><span id="normalBar"></span></div>
       <div class="tasks" id="normalTasks"></div>
     </div>
+    <div class="card"><h2>Outras atividades do dia</h2><p class="hint">Escreva uma atividade por linha. Elas entram no resumo junto com as atividades marcadas.</p><textarea id="normalExtra" rows="3" placeholder="Ex.: Recepção LS"></textarea></div>
     <div class="card"><h2>Pendências ou pontos de atenção</h2><p class="hint">Use este campo se algo ficou para acompanhar depois ou precisa ser comunicado.</p><textarea id="normalNotes" rows="3" placeholder="Ex.: ticket aguardando retorno; ponto de compliance precisa de nova validação..."></textarea></div>
   </section>
 
@@ -840,6 +841,7 @@ function generateSummary(){
    if(x.id==='thirdParty')return value('detail_thirdParty')?'Aplicou o onboarding de '+value('detail_thirdParty'):'Aplicou onboarding de terceiros';
    return labels[x.id]||x.label;
   });
+  value('normalExtra').split('\n').map(t=>t.trim().replace(/^[-•]\s*/,'')).filter(Boolean).forEach(t=>activities.push(t));
   if(activities.length)lines.push(activities.map(x=>'- '+x).join('\n'));
   else lines.push('Não foram marcadas atividades da rotina normal para este turno.');
   const notes=value('normalNotes');if(notes)lines.push('Pontos de atenção: '+notes+(/[.!?]$/.test(notes)?'':'.'));
